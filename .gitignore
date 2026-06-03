@@ -1,0 +1,31 @@
+# Dependencies
+/node_modules/
+
+# Build outputs
+/dist/
+/bundle/
+
+# Hardhat generated files
+/artifacts/
+/cache/
+/coverage/
+/types/
+/ignition/deployments/
+/.gas-snapshot
+/snapshots/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and TypeScript build metadata
+*.log
+*.tsbuildinfo
