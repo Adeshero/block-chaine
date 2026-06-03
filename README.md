@@ -55,3 +55,55 @@ After setting the variable, you can run the deployment with the Sepolia network:
 ```shell
 npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
 ```
+
+## Backend Node.js API with RAG Agent
+
+This repository now includes a backend API in `serveur/src/server.js`.
+
+### Start backend
+
+1. Copy `.env.example` to `.env` and fill RPC URL, contract addresses, and private key.
+2. Start the API:
+
+```shell
+npm run backend:start
+```
+
+### RAG pipeline
+
+1. Indexation: each announcement/document is chunked and embedded.
+2. Retrieval: question embedding is compared against chunk vectors with cosine similarity.
+3. Generation: top K chunks are injected into the LLM prompt.
+
+Permission filtering is applied before generation: only chunks tagged `all` or matching the student group are retrieved.
+
+### API Endpoints
+
+- `POST /api/announcement`
+- `POST /api/document`
+- `POST /api/chat`
+- `GET /api/announcements`
+- `POST /api/acknowledge/:id`
+- `GET /api/verify/:id`
+- `POST /api/verify/document`
+- `GET /api/profile/:address`
+- `GET /api/acknowledgments`
+- `GET /api/history/onchain`
+
+## Frontend DApp (HTML/CSS/JS pur)
+
+The frontend is served by the backend at `/dapp`:
+
+- Student app: `/dapp/student.html`
+- Teacher app: `/dapp/teacher.html`
+
+### Features
+
+- MetaMask wallet connection (wallet = identity)
+- Student chat panel connected to `/api/chat`
+- Student announcements filtered by role/group from `RoleManager`
+- Student "J'ai lu" button signing `acknowledge` with MetaMask
+- Document drag/drop verification against on-chain SHA-256 hash
+- Teacher announcement publishing and document indexing
+- Teacher acknowledgment tracking table
+- Teacher on-chain activity history

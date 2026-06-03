@@ -29,3 +29,6 @@ Desktop.ini
 # Logs and TypeScript build metadata
 *.log
 *.tsbuildinfo
+
+# Backend generated data
+/serveur/data/vector-store.json

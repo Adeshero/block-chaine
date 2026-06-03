@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DApp Etudiant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./index.html">Academic DApp</a>
+      <div class="wallet-strip">
+        <span id="walletStatus">Wallet non connecte</span>
+        <button id="connectBtn" class="btn">Connecter MetaMask</button>
+      </div>
+    </header>
+
+    <main class="layout two-col">
+      <section class="panel">
+        <h2>Profil Wallet</h2>
+        <p id="profileInfo" class="muted">Connecte ton wallet pour charger ton groupe et ton role.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Verificateur Document</h2>
+        <div id="dropzone" class="dropzone">Glisse-depose un fichier ici</div>
+        <p id="verifyOutput" class="muted">Aucun fichier verifie.</p>
+      </section>
+
+      <section class="panel panel-tall">
+        <h2>Fil d'Annonces</h2>
+        <button id="refreshAnnouncements" class="btn btn-alt">Actualiser</button>
+        <div id="announcementsList" class="stack"></div>
+      </section>
+
+      <section class="panel panel-tall">
+        <h2>Chat IA Etudiant</h2>
+        <form id="chatForm" class="stack">
+          <textarea id="chatQuestion" rows="4" placeholder="Pose ta question sur les annonces ou documents..." required></textarea>
+          <button type="submit" class="btn">Envoyer</button>
+        </form>
+        <div id="chatOutput" class="chat-output"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./js/student.js"></script>
+  </body>
+</html>

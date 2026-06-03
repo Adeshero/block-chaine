@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DApp Enseignant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./index.html">Academic DApp</a>
+      <div class="wallet-strip">
+        <span id="walletStatus">Wallet non connecte</span>
+        <button id="connectBtn" class="btn">Connecter MetaMask</button>
+      </div>
+    </header>
+
+    <main class="layout two-col">
+      <section class="panel">
+        <h2>Identite Enseignant</h2>
+        <p id="profileInfo" class="muted">Connecte ton wallet enseignant.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Publier une annonce</h2>
+        <form id="announcementForm" class="stack">
+          <input id="annCategory" placeholder="Categorie" required />
+          <input id="annGroup" placeholder="Groupe cible (ex: MF1 ou all)" required />
+          <textarea id="annContent" rows="4" placeholder="Contenu" required></textarea>
+          <button type="submit" class="btn">Publier</button>
+        </form>
+        <p id="announcementResult" class="muted"></p>
+      </section>
+
+      <section class="panel panel-tall">
+        <h2>Televerser document</h2>
+        <form id="documentForm" class="stack">
+          <input id="docName" placeholder="Nom du document" required />
+          <input id="docGroup" placeholder="Groupe cible (ex: MF1 ou all)" required />
+          <textarea id="docText" rows="5" placeholder="Texte indexe pour le RAG" required></textarea>
+          <button type="submit" class="btn">Enregistrer hash + indexation</button>
+        </form>
+        <p id="documentResult" class="muted"></p>
+      </section>
+
+      <section class="panel panel-tall">
+        <h2>Accuses de reception</h2>
+        <button id="loadAcks" class="btn btn-alt">Charger les accusés</button>
+        <div id="acksTable" class="table-wrap"></div>
+      </section>
+
+      <section class="panel panel-tall">
+        <h2>Historique on-chain</h2>
+        <button id="loadHistory" class="btn btn-alt">Actualiser historique</button>
+        <div id="historyTable" class="table-wrap"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./js/teacher.js"></script>
+  </body>
+</html>

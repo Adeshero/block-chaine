@@ -1,0 +1,275 @@
+:root {
+  --bg0: #0d1b2a;
+  --bg1: #1b263b;
+  --panel: #ffffff;
+  --ink: #10233b;
+  --ink-soft: #4d6785;
+  --accent: #ff7a00;
+  --accent-2: #00a8a8;
+  --ok: #1f8f4d;
+  --danger: #be2d2d;
+  --border: #d9e2ec;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  background: radial-gradient(circle at 20% 0%, #24497a 0, #0d1b2a 38%, #091422 100%);
+  color: #f3f7fb;
+  min-height: 100vh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: rgba(7, 15, 26, 0.82);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.brand {
+  color: #f8fbff;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.wallet-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.9rem;
+}
+
+.layout {
+  width: min(1180px, 94vw);
+  margin: 24px auto 48px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.panel {
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 34px rgba(1, 12, 32, 0.2);
+  animation: rise 420ms ease;
+}
+
+.panel-tall {
+  min-height: 320px;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #bfd0e2;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fcfdff;
+  color: var(--ink);
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #8ac0ff;
+  border-color: #7cb5ff;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 14px;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(90deg, var(--accent), #ff9f45);
+  transition: transform 160ms ease, filter 160ms ease;
+  width: fit-content;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.btn-alt {
+  background: linear-gradient(90deg, var(--accent-2), #00c4a7);
+}
+
+.card {
+  border: 1px solid #dce6f0;
+  border-left: 4px solid var(--accent-2);
+  border-radius: 12px;
+  padding: 10px;
+  background: #f9fbfe;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+}
+
+.card p {
+  margin: 6px 0;
+}
+
+.tag {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  font-family: "IBM Plex Mono", monospace;
+  background: #e8f2ff;
+  color: #184a77;
+}
+
+.chat-output {
+  margin-top: 12px;
+  border: 1px solid #dce8f5;
+  border-radius: 12px;
+  padding: 12px;
+  background: #f7fbff;
+  min-height: 140px;
+  white-space: pre-wrap;
+}
+
+.dropzone {
+  border: 2px dashed #80a7cf;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  background: #f1f8ff;
+  color: #2f557f;
+}
+
+.dropzone.drag {
+  border-color: var(--accent);
+  background: #fff5eb;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #e2ebf4;
+}
+
+th {
+  color: #355270;
+}
+
+.status-ok {
+  color: var(--ok);
+}
+
+.status-ko {
+  color: var(--danger);
+}
+
+.landing {
+  width: min(900px, 92vw);
+  margin: 12vh auto 0;
+  text-align: center;
+  position: relative;
+  padding: 40px 20px;
+}
+
+.landing h1 {
+  font-size: clamp(2rem, 7vw, 4rem);
+  margin: 0;
+}
+
+.landing p {
+  max-width: 720px;
+  margin: 10px auto 26px;
+  color: #d4e7fb;
+}
+
+.landing-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.landing-glow {
+  position: absolute;
+  inset: -40px;
+  border-radius: 60px;
+  background: radial-gradient(circle at center, rgba(255, 122, 0, 0.32), rgba(0, 168, 168, 0.15) 45%, transparent 70%);
+  filter: blur(16px);
+  z-index: -1;
+}
+
+@media (max-width: 920px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
